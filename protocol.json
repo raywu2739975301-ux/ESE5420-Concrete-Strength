@@ -1,0 +1,71 @@
+{
+  "analysis_date": "2026-11-30",
+  "frozen_at_utc": "2026-12-01T03:11:37.413090+00:00",
+  "test_previously_evaluated": false,
+  "test_rows": 195,
+  "test_mixtures": 86,
+  "model_specification": {
+    "Mean": "training mean",
+    "OLS": "eight raw predictors, intercept, fold/development standardization",
+    "Polynomial": {
+      "degree": 3,
+      "alpha": 1.0,
+      "features": 164,
+      "standardize": "after expansion, fit on development only"
+    },
+    "kNN": {
+      "k": 2,
+      "distance": "Euclidean on development-standardized eight inputs",
+      "weights": "uniform",
+      "algorithm": "brute"
+    }
+  },
+  "selection_source": "November 16 full-development grouped CV, unchanged after diagnostics",
+  "diagnostics_only": {
+    "degree3_penalty_grid": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0,
+      1000000.0,
+      10000000.0,
+      100000000.0
+    ],
+    "near_threshold": 0.01,
+    "coarse_group_threshold_kg_m3": 1.0,
+    "sensitivity_models": "same fixed primary specifications"
+  },
+  "test_scoring_rule": "one prediction pass; subsequent runs reuse saved predictions, no retuning",
+  "metric": "row-weighted RMSE in MPa",
+  "bootstrap_unit": "exact mixture ID; all ages, with multiplicity",
+  "bootstrap_replicates": 5000,
+  "dev_bootstrap_seed": 5420001,
+  "test_bootstrap_seed": 5420002,
+  "interval": "2.5th and 97.5th percentiles; same group draws for all models",
+  "difference": "model RMSE minus OLS RMSE; negative is improvement",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "sha256": {
+    "data\\Concrete_Data.xls": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+    "data\\split_manifest.csv": "fee37cd5716e3948b1d1055ac655cf7ff4b6431267af0f543729fb557ae70f48",
+    "data\\baseline_oof_predictions.csv": "135c74ffed4a628918826df5570222bbaf5a671936048d437363e1c725144011",
+    "data\\draft_oof_predictions.csv": "1e8ea3b4fc9b2b8da53ccb954d1009f3422a4404d1306ebef2660cae95862a1d",
+    "results\\development_predictions.csv": "de5afd61e5af10ba81665221021413d66f15ebdaca1d7a5e2920fbc5f4538971",
+    "results\\development_analysis.json": "6a500b4e031d7f86baa972a14d5e8fe1ad83ed76aa00dc5e4dc1f2d9628e67a4",
+    "analyze.py": "c83dedf373556c1ae7c6a849c47a539288611a6df082a7940f180ffb8634e9d8"
+  }
+}

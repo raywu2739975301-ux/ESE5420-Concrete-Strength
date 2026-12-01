@@ -1,0 +1,73 @@
+{
+  "test_evaluated": false,
+  "diagnostics_use_development_only": true,
+  "near_primary_distance7_threshold": 0.01,
+  "near_counts": [
+    {
+      "threshold": 1e-12,
+      "n_rows": 0,
+      "n_mixtures": 0,
+      "row_fraction": 0.0
+    },
+    {
+      "threshold": 0.001,
+      "n_rows": 0,
+      "n_mixtures": 0,
+      "row_fraction": 0.0
+    },
+    {
+      "threshold": 0.01,
+      "n_rows": 8,
+      "n_mixtures": 8,
+      "row_fraction": 0.009876543209876543
+    },
+    {
+      "threshold": 0.05,
+      "n_rows": 124,
+      "n_mixtures": 95,
+      "row_fraction": 0.15308641975308643
+    },
+    {
+      "threshold": 0.1,
+      "n_rows": 172,
+      "n_mixtures": 143,
+      "row_fraction": 0.2123456790123457
+    }
+  ],
+  "raw_near_rows_at_0.1": 0,
+  "raw_near_rows_at_1.0": 168,
+  "distance7_quantiles": {
+    "0": 0.006566603570490405,
+    "0.1": 0.031002680267066058,
+    "0.25": 0.2505452449730582,
+    "0.5": 0.5635017818004836,
+    "0.75": 0.8283298525665316,
+    "0.9": 1.3376179955847372,
+    "1": 2.6742056955875753
+  },
+  "original_dev_mixtures": 342,
+  "coarse_components": 268,
+  "coarse_merged_recipe_count": 74,
+  "coarse_threshold_kg_m3": 1.0,
+  "penalty_grid": [
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0,
+    1000000.0,
+    10000000.0,
+    100000000.0
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 5420001
+}

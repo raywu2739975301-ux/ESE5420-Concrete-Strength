@@ -1,0 +1,645 @@
+% Standalone source; official NeurIPS 2026 style embedded below.
+\begin{filecontents*}[overwrite]{neurips_2026.sty}
+% partial rewrite of the LaTeX2e package for submissions to the
+% Conference on Neural Information Processing Systems (NeurIPS):
+%
+% - uses more LaTeX conventions
+% - line numbers at submission time replaced with aligned numbers from
+%   lineno package
+% - \nipsfinalcopy replaced with [final] package option
+% - automatically loads times package for authors
+% - loads natbib automatically; this can be suppressed with the
+%   [nonatbib] package option
+% - adds foot line to first page identifying the conference
+% - adds preprint option for submission to e.g. arXiv
+% - conference acronym modified
+% - update foot line to display the track name
+%
+% Roman Garnett (garnett@wustl.edu) and the many authors of
+% nips15submit_e.sty, including MK and drstrip@sandia
+%
+% last revision: January 2026
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_2026}[2026-01-29 NeurIPS 2026 submission/camera-ready style file]
+
+% declare final option, which creates camera-ready copy
+\newif\if@neuripsfinal\@neuripsfinalfalse
+\DeclareOption{final}{
+  \@neuripsfinaltrue
+  \@anonymousfalse
+}
+
+% declare nonatbib option, which does not load natbib in case of
+% package clash (users can pass options to natbib via
+% \PassOptionsToPackage)
+\newif\if@natbib\@natbibtrue
+\DeclareOption{nonatbib}{
+  \@natbibfalse
+}
+
+% declare preprint option, which creates a preprint version ready for
+% upload to, e.g., arXiv
+\newif\if@preprint\@preprintfalse
+\DeclareOption{preprint}{
+  \@preprinttrue
+  \@anonymousfalse
+}
+
+% determine the track of the paper in camera-ready mode
+\newif\if@main\@maintrue
+\DeclareOption{main}{
+  \@maintrue
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear).}
+}
+\newif\if@position\@positionfalse
+\DeclareOption{position}{
+  \@positiontrue
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Position Paper Track.}
+}
+\newif\if@eandd\@eanddfalse
+\DeclareOption{eandd}{
+  \@eanddtrue
+\if@neuripsfinal\@anonymousfalse\else\if@preprint\@anonymousfalse\else\@anonymoustrue\fi\fi
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Track on Evaluations and Datasets.} 
+}
+\newif\if@creativeai\@creativeaifalse
+\DeclareOption{creativeai}{
+  \@creativeaitrue
+  \@anonymousfalse
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Creative AI Track.}
+}
+\newif\if@education\@educationfalse
+\DeclareOption{education}{
+  \@educationtrue
+  \@anonymousfalse
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Education Track.}
+}
+
+% For anonymous or non-anonymous
+\newif\if@anonymous\@anonymoustrue
+
+% For workshop papers
+\newcommand{\@workshoptitle}{}
+\newcommand{\workshoptitle}[1]{\renewcommand{\@workshoptitle}{#1}}
+
+\newif\if@workshop\@workshopfalse
+\DeclareOption{sglblindworkshop}{
+  \@workshoptrue
+  \@anonymousfalse
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Workshop: \@workshoptitle.}
+}
+\DeclareOption{dblblindworkshop}{
+  \@workshoptrue
+  \newcommand{\@trackname}{\@neuripsordinal\ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Workshop: \@workshoptitle.}
+}
+\DeclareOption{nonanonymous}{
+  \@anonymousfalse
+}
+
+\ProcessOptions\relax
+
+% fonts
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+
+% change this every year for notice string at bottom
+\newcommand{\@neuripsordinal}{40th}
+\newcommand{\@neuripsyear}{2026}
+\newcommand{\@neuripslocation}{Sydney}
+
+% acknowledgments
+\usepackage{environ}
+\newcommand{\acksection}{\section*{Acknowledgments and Disclosure of Funding}}
+\NewEnviron{ack}{%
+  \acksection
+  \BODY
+}
+
+
+% load natbib unless told otherwise
+\if@natbib
+  \RequirePackage{natbib}
+\fi
+
+
+
+
+
+% set page geometry
+\usepackage[verbose=true,letterpaper]{geometry}
+\AtBeginDocument{
+  \newgeometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt
+  }
+  \@ifpackageloaded{fullpage}
+    {\PackageWarning{neurips_2026}{fullpage package not allowed! Overwriting formatting.}}
+    {}
+}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+\sloppy
+
+
+% font sizes with reduced leading
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt\@xpt
+  \abovedisplayskip      6\p@ \@plus 1.5\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@  \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3\p@ \@plus 2\p@   \@minus 2\p@
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt\@xpt}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+
+% Force \tiny to be no smaller than 6pt
+\renewcommand{\tiny}{\fontsize{6pt}{7pt}\selectfont}
+
+% Force \scriptsize to be no smaller than 7pt
+\renewcommand{\scriptsize}{\fontsize{7pt}{8pt}\selectfont}
+
+% Force \footnotesize to be no smaller than 8pt
+\renewcommand{\footnotesize}{\fontsize{8pt}{9.5pt}\selectfont}
+
+% sections with less space
+\providecommand{\section}{}
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+                {-2.0ex \@plus -0.5ex \@minus -0.2ex}%
+                { 1.5ex \@plus  0.3ex \@minus  0.2ex}%
+                {\large\bf\raggedright}%
+}
+\providecommand{\subsection}{}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+                {-1.8ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.8ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\subsubsection}{}
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+                {-1.5ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.5ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\paragraph}{}
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subparagraph}{}
+\renewcommand{\subparagraph}{%
+  \@startsection{subparagraph}{5}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subsubsubsection}{}
+\renewcommand{\subsubsubsection}{%
+  \vskip5pt{\noindent\normalsize\rm\raggedright}%
+}
+
+% float placement
+\renewcommand{\topfraction      }{0.85}
+\renewcommand{\bottomfraction   }{0.4}
+\renewcommand{\textfraction     }{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+
+\newlength{\@neuripsabovecaptionskip}\setlength{\@neuripsabovecaptionskip}{7\p@}
+\newlength{\@neuripsbelowcaptionskip}\setlength{\@neuripsbelowcaptionskip}{\z@}
+
+\setlength{\abovecaptionskip}{\@neuripsabovecaptionskip}
+\setlength{\belowcaptionskip}{\@neuripsbelowcaptionskip}
+
+% swap above/belowcaptionskip lengths for tables
+\renewenvironment{table}
+  {\setlength{\abovecaptionskip}{\@neuripsbelowcaptionskip}%
+   \setlength{\belowcaptionskip}{\@neuripsabovecaptionskip}%
+   \@float{table}}
+  {\end@float}
+
+% footnote formatting
+\setlength{\footnotesep }{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+\setcounter{footnote}{0}
+
+% paragraph formatting
+\setlength{\parindent}{\z@}
+\setlength{\parskip  }{5.5\p@}
+
+% list formatting
+\setlength{\topsep       }{4\p@ \@plus 1\p@   \@minus 2\p@}
+\setlength{\partopsep    }{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep      }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\parsep       }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\leftmargin   }{3pc}
+\setlength{\leftmargini  }{\leftmargin}
+\setlength{\leftmarginii }{2em}
+\setlength{\leftmarginiii}{1.5em}
+\setlength{\leftmarginiv }{1.0em}
+\setlength{\leftmarginv  }{0.5em}
+\def\@listi  {\leftmargin\leftmargini}
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep  2\p@ \@plus 1\p@    \@minus 0.5\p@
+              \parsep  1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \parsep    \z@
+              \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+              \itemsep \topsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+
+% create title
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    % for perfect author name centering
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    % The footnote-mark was overlapping the footnote-text,
+    % added the following to fix this problem               (MK)
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+    \@notice
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+% rules for title box at top of first page
+\newcommand{\@toptitlebar}{
+  \hrule height 4\p@
+  \vskip 0.25in
+  \vskip -\parskip%
+}
+\newcommand{\@bottomtitlebar}{
+  \vskip 0.29in
+  \vskip -\parskip
+  \hrule height 1\p@
+  \vskip 0.09in%
+}
+
+% create title (includes both anonymized and non-anonymized versions)
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \@toptitlebar
+    \centering
+    {\LARGE\bf \@title\par}
+    \@bottomtitlebar
+    \if@anonymous
+      \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}
+        Anonymous Author(s) \\
+        Affiliation \\
+        Address \\
+        \texttt{email} \\
+      \end{tabular}%
+    \else
+      \def\And{%
+        \end{tabular}\hfil\linebreak[0]\hfil%
+        \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+      }
+      \def\AND{%
+        \end{tabular}\hfil\linebreak[4]\hfil%
+        \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+      }
+      \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\@author\end{tabular}%
+    \fi
+    \vskip 0.3in \@minus 0.1in
+  }
+}
+
+% add conference notice to bottom of first page
+\newcommand{\ftype@noticebox}{8}
+\newcommand{\@notice}{%
+  % give a bit of extra room back to authors on first page
+  \enlargethispage{2\baselineskip}%
+  \@float{noticebox}[b]%
+    \footnotesize\@noticestring%
+  \end@float%
+}
+
+% abstract styling
+\renewenvironment{abstract}%
+{%
+  \vskip 0.075in%
+  \centerline%
+  {\large\bf Abstract}%
+  \vspace{0.5ex}%
+  \begin{quote}%
+}
+{
+  \par%
+  \end{quote}%
+  \vskip 1ex%
+}
+
+% For the paper checklist
+\newcommand{\answerYes}[1][]{\textcolor{blue}{[Yes]#1}}
+\newcommand{\answerNo}[1][]{\textcolor{orange}{[No]#1}}
+\newcommand{\answerNA}[1][]{\textcolor{gray}{[N/A]#1}}
+\newcommand{\answerTODO}[1][]{\textcolor{red}{\bf [TODO]}}
+\newcommand{\justificationTODO}[1][]{\textcolor{red}{\bf [TODO]}}
+
+% handle tweaks for camera-ready copy vs. submission copy
+\if@preprint
+  \newcommand{\@noticestring}{%
+    Preprint.%
+  }
+\else
+  \if@neuripsfinal
+    \newcommand{\@noticestring}{
+      \@trackname
+    }
+  \else
+    \newcommand{\@noticestring}{%
+      Submitted to \@neuripsordinal\/ Conference on Neural Information Processing Systems (NeurIPS \@neuripsyear). Do not distribute.%
+    }
+
+    % hide the acknowledgements
+    \NewEnviron{hide}{}
+    \let\ack\hide
+    \let\endack\endhide
+
+    % line numbers for submission
+    \RequirePackage{lineno}
+    \linenumbers
+
+    % fix incompatibilities between lineno and amsmath, if required, by
+    % transparently wrapping linenomath environments around amsmath
+    % environments
+    \AtBeginDocument{%
+      \@ifpackageloaded{amsmath}{%
+        \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+          \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+          \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+          \renewenvironment{#1}%
+                          {\linenomath\csname old#1\endcsname}%
+                          {\csname oldend#1\endcsname\endlinenomath}%
+        }%
+        \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+          \patchAmsMathEnvironmentForLineno{#1}%
+          \patchAmsMathEnvironmentForLineno{#1*}%
+        }%
+        \patchBothAmsMathEnvironmentsForLineno{equation}%
+        \patchBothAmsMathEnvironmentsForLineno{align}%
+        \patchBothAmsMathEnvironmentsForLineno{flalign}%
+        \patchBothAmsMathEnvironmentsForLineno{alignat}%
+        \patchBothAmsMathEnvironmentsForLineno{gather}%
+        \patchBothAmsMathEnvironmentsForLineno{multline}%
+      }
+      {}
+    }
+  \fi
+\fi
+
+
+\endinput
+
+\end{filecontents*}
+
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[final,main]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,url}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+\makeatletter
+\renewcommand{\@noticestring}{ESE 5420 course project. Analysis Complete checkpoint, November 30, 2026.}
+\makeatother
+\title{Concrete Strength for Unseen Mixtures:\\Linear, Polynomial, and kNN Regression}
+\author{Yujun \quad Kuanrong \quad Yuanrui\\Group LLW \quad ESE 5420}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an unseen concrete recipe, how much do polynomial regression and $k$-nearest neighbors (kNN) improve strength prediction over linear regression, and when does flexibility stop helping? We evaluate 1,005 cleaned observations from 428 recorded mixtures, keeping all ages of each recipe together. Grouped nested validation selects polynomial and kNN settings; an unchanged 86-mixture test is evaluated once after protocol freeze. Test RMSE is 9.585 MPa for linear regression, 8.464 for polynomial regression, and 7.206 for kNN. Paired mixture bootstrapping gives RMSE differences from linear regression of $-1.121$ MPa (95\% interval $[-4.109,1.887]$) and $-2.379$ MPa ($[-3.739,-0.990]$), respectively. Only the kNN interval excludes zero. A degree-three penalty curve shows a validation turn-up under weak regularization. Near-zero ingredient neighbors are rare, but broader recipe proximity remains a limitation on extrapolation claims.
+\end{abstract}
+
+\section{Introduction}
+Concrete strength prediction provides a practical comparison of global additive, nonlinear parametric, and local regression. Predictors describe ingredient quantities and curing age, and the response is measured compressive strength. Our question is quantitative: how much do polynomial regression and kNN lower RMSE relative to ordinary least squares (OLS) on \emph{unseen recorded mixtures}, and where does extra flexibility cease to help?
+
+A recipe often appears at several curing ages. Random row splitting can place one age of a mixture in training and another in validation, evaluating a familiar recipe rather than a new one. We therefore preserve the mixture-grouped partition introduced at the baseline checkpoint. This analysis extends the early draft with paired uncertainty on both development and test predictions, a recipe-distance audit, a stricter-group sensitivity analysis, and a ridge-penalty curve. It also replaces planned tests with the completed single test evaluation. The main result is deliberately qualified: the polynomial advantage is uncertain on the test set, whereas the kNN difference is negative throughout its paired interval.
+
+\section{Related work}
+Yeh's public concrete benchmark~\cite{uci} motivates the application; the dataset identifies neural-network modeling as its introductory study. Our contribution is a comparison of the course regression methods under a specified new-recipe evaluation target, rather than a new learning architecture or a claim to match results obtained under other splits. Roberts et al.~\cite{roberts} explain how dependence and blocking affect validation and the distinction between interpolation and extrapolation. Their analysis motivates grouping recorded recipes, and our distance audit asks how much proximity remains after exact grouping. Bengio and Grandvalet~\cite{bengio} show why naive fold-based variance estimates can be misleading; we retain fold spread descriptively and add paired group-resampling comparisons. Estimation uses scikit-learn~\cite{sklearn}.
+
+\section{Data, grouping, and frozen design}
+\paragraph{Source and cleaning.}
+The UCI Concrete Compressive Strength dataset~\cite{uci} has 1,030 rows, eight numerical inputs, and strength in MPa: \url{https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength}. The seven ingredient inputs are cement, slag, fly ash, water, superplasticizer, coarse aggregate, and fine aggregate (kg/m$^3$); the eighth input is age (days). No missing or nonfinite values were found. We removed 25 fully duplicate rows, retaining first occurrences, leaving 1,005 rows. Nine further rows share all inputs but have different strengths; these distinct responses remain in their recipe group. The data license is CC BY 4.0.
+
+\paragraph{Recipe IDs and validation.}
+An exact recipe ID is its seven ingredient quantities, excluding age and target. The 428 groups include 182 observed at multiple ages. The original \texttt{GroupShuffleSplit} assignment (20\% of groups, seed 42) is unchanged: 342 recipes / 810 rows for development, 86 / 195 for test. Deterministic grouped five-fold CV yields five outer validation folds of 162 rows. Every inner and outer split keeps whole recipes together; all learned model transformations are fitted on the relevant training portion.
+
+\paragraph{Protocol freeze and one test pass.}
+Full-development tuning had already selected degree three with ridge $\alpha=1$ and kNN $k=2$ in the November 16 draft. We retained those specifications after development diagnostics, wrote a protocol with hashes of code, data, splits, and development predictions, and then fitted each model on all 810 development rows. Only afterward did one test prediction pass access the 195 held-out responses. Saved predictions are reused for uncertainty and figures; no settings, seed, or split were changed after seeing test outcomes. The original test was not replaced by the stricter-group sensitivity split.
+
+\section{Models and comparison procedure}
+\paragraph{Course baselines.}
+The training-mean predictor uses the training portion's mean strength. OLS minimizes squared error with an intercept and eight coefficients, and has no tuning parameter. Its fold-fitted standardizer does not change the unpenalized linear function class. Both baselines share the same evaluation rows as the other methods.
+
+\paragraph{Polynomial ridge and kNN.}
+The polynomial pipeline generates all nonconstant monomials and interactions through degree $d$, standardizes each expanded feature within training data, and solves
+\begin{equation}
+\min_{b,\beta}\ \sum_{i\in\mathcal T}
+ (y_i-b-\widetilde\phi_d(x_i)^\top\beta)^2+\alpha\|\beta\|_2^2.
+\end{equation}
+The intercept is unpenalized. Degrees $1,2,3$ give 8, 44, and 164 expanded predictors, respectively (165 coefficients including the degree-three intercept). The original search grid is $\alpha=10^j$, $j=-4,\ldots,4$. kNN uses uniform weights, Euclidean distance after training-fitted standardization of the eight raw inputs, and $k=1,\ldots,50$. Smaller $k$ means more flexibility.
+
+For each outer fold, five inner recipe folds select degree/penalty jointly for the polynomial family and select $k$ for kNN by minimum mean validation MSE. A fresh fit on the entire outer training portion predicts the excluded outer recipes. The paired development analysis uses those stored nested out-of-fold (OOF) predictions, rather than the best full-development tuning score. A separate fixed-degree diagnostic sweeps $\alpha=10^{-8},\ldots,10^8$; this expanded visualization grid does not alter the frozen test specifications.
+
+\paragraph{Paired mixture bootstrap.}
+For any prediction set, RMSE is $\sqrt{n^{-1}\sum_i(y_i-\widehat y_i)^2}$ in MPa. Define $\Delta_m=\operatorname{RMSE}(m)-\operatorname{RMSE}(\mathrm{OLS})$; negative values favor method $m$. We draw 5,000 samples of mixture IDs with replacement, include every age of a sampled mixture with its multiplicity, and use \emph{the same draw for all models}. Each draw recomputes both RMSEs before subtraction. Percentiles 2.5 and 97.5 form the 95\% intervals. Seeds are fixed at 5,420,001 for development and 5,420,002 for test. The score remains row-weighted; the resampling unit respects within-recipe dependence.
+
+These are conditional intervals for the saved predictions. Test intervals condition on the fitted models; OOF intervals do not capture uncertainty from refitting, overlapping CV training sets, or human model exploration. They provide a paired comparison of recorded prediction errors, not unconditional algorithm-level significance. The old mean-of-fold RMSEs (OLS 10.706, polynomial 7.218, kNN 9.424) differ from the pooled OOF scores below because averaging square roots is not the same as taking one square root after pooling.
+
+\FloatBarrier
+\section{Results}
+\subsection{Paired development and test comparisons}
+\begin{table}[t]
+\caption{RMSE and paired differences from OLS, in MPa. Brackets are 95\% percentile intervals from 5,000 whole-mixture draws shared across models. Development uses pooled nested OOF predictions; test uses the frozen models fitted on all development data. Each block contains the course baseline. A difference interval excluding zero supports a direction of difference conditional on these predictions.}
+\label{tab:main}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Model & RMSE [95\% interval] & $\Delta$ vs. OLS [95\% interval]\\
+\midrule
+\multicolumn{3}{l}{\textit{Development: pooled outer-fold predictions (810 rows / 342 mixtures)}}\\
+Training mean & $16.317\;[15.433,\,17.234]$ & $5.609\;[4.793,\,6.437]$ \\
+OLS baseline & $10.708\;[10.107,\,11.302]$ & 0 (reference) \\
+Polynomial & $7.228\;[6.386,\,8.194]$ & $-3.480\;[-4.201,\,-2.697]$ \\
+kNN & $9.611\;[8.085,\,11.387]$ & $-1.097\;[-2.448,\,0.517]$ \\
+\addlinespace
+\multicolumn{3}{l}{\textit{One-time test: frozen models (195 rows / 86 mixtures)}}\\
+Training mean & $16.158\;[14.089,\,18.431]$ & $6.573\;[4.529,\,8.782]$ \\
+OLS baseline & $9.585\;[8.458,\,10.585]$ & 0 (reference) \\
+Polynomial & $8.464\;[5.260,\,11.813]$ & $-1.121\;[-4.109,\,1.887]$ \\
+kNN & $7.206\;[6.135,\,8.279]$ & $-2.379\;[-3.739,\,-0.990]$ \\
+\addlinespace
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+On development OOF predictions, polynomial regression improves on OLS by 3.480 MPa with interval $[-4.201,-2.697]$. kNN's difference is $-1.097$ MPa with interval $[-2.448,0.517]$; its point advantage does not exceed the paired uncertainty. The training-mean predictor performs worse than OLS in both development and test comparisons.
+
+The test ordering reverses the polynomial/kNN development ordering (Table~\ref{tab:main}, Figure~\ref{fig:paired}). kNN lowers test RMSE from 9.585 to 7.206 MPa: a reduction of 2.379 MPa, or 24.8\%, with paired interval $[-3.739,-0.990]$. Polynomial RMSE is 8.464 MPa, a 1.121 MPa reduction, but its paired interval $[-4.109,1.887]$ includes zero. This result does not support a clear polynomial improvement on these test recipes, despite its strong development score. We report the disagreement without retuning.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=3.8cm,xmin=-5,xmax=2.5,ymin=.5,ymax=2.5,
+ytick={1,2},yticklabels={Polynomial,kNN},xlabel={RMSE(model) $-$ RMSE(OLS), MPa},
+axis lines=left,xmajorgrids,grid style={gray!15},tick label style={font=\small},
+legend style={font=\scriptsize,draw=none,at={(.5,1.08)},anchor=south,legend columns=2}]
+\addplot[gray,dashed,forget plot] coordinates {(0,.5) (0,2.5)};
+\addplot+[only marks,color=blue!65!black,mark=*,mark size=2pt,error bars/.cd,x dir=both,x explicit] coordinates {(-3.4804418,1.10) += (0.7832470,0) -= (0.7210120,0) (-1.0969684,2.10) += (1.6141689,0) -= (1.3508325,0)};
+\addlegendentry{Development OOF}
+\addplot+[only marks,color=orange!85!black,mark=*,mark size=2pt,error bars/.cd,x dir=both,x explicit] coordinates {(-1.1213297,0.90) += (3.0080207,0) -= (2.9879941,0) (-2.3786405,1.90) += (1.3890329,0) -= (1.3608342,0)};
+\addlegendentry{Locked test}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Paired RMSE differences and 95\% mixture-bootstrap intervals. Negative is better than the OLS reference at zero. Development favors polynomial regression clearly; the locked test supports the kNN difference, while polynomial's test interval crosses zero.}
+\label{fig:paired}
+\end{figure}
+
+\paragraph{Error concentration.}
+Five test observations at different ages of one recipe (mixture 424) account for 41.1\% of polynomial test squared error. For four of those observations, polynomial predictions are approximately 36--38 MPa above measured strength. This is a post-evaluation description of saved residuals, not a reason to remove the recipe or refit. Whole-mixture resampling makes the influence of that recipe visible as a wide polynomial interval. No batch or laboratory metadata are available to explain its origin.
+
+\subsection{Where flexibility stops helping}
+The degree curve in the early draft fell through degree three. We do not infer an optimal degree beyond the tested range. Instead, Figure~\ref{fig:flex} fixes degree three and varies regularization strength. Mean fold CV RMSE is 7.168 MPa at $\alpha=1$, 8.906 at $10^{-4}$, and 17.210 at $10^{-8}$; training RMSE falls from 5.527 to 4.268 across $1$ to $10^{-8}$. Weaker penalization eventually harms validation despite improving training fit. Very strong penalization also underfits: $\alpha=10^8$ approaches the mean predictor. Fold spread is large in the weak-penalty regime, so this curve supports an instability/overfitting explanation, not a precise universal optimum.
+
+The fixed-$k$ development curve is lowest at $k=2$ (8.942 MPa), versus 9.116 at $k=1$ and 11.626 at $k=50$. The $k=1$ versus $k=2$ gap is small relative to fold spread. This tuning curve is distinct from the nested kNN performance estimate, and its minimum is not reported as an independent test result.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.55cm},width=.46\linewidth,height=4.1cm,
+tick label style={font=\scriptsize},label style={font=\small},title style={font=\small},
+legend style={font=\scriptsize,draw=none,at={(.98,.98)},anchor=north east},
+axis lines=left,xmode=log,ymin=0,grid=major,grid style={gray!12}]
+\nextgroupplot[ymax=32,xmin=1e-8,xmax=1e8,xtick={1e-8,1e-4,1,1e4,1e8},xlabel={Degree-3 ridge penalty $\alpha$},ylabel={RMSE (MPa)},title={Penalty diagnostic}]
+\addplot[name path=pU,draw=none,forget plot] coordinates {(1e-08,29.107007) (1e-07,24.04738) (1e-06,19.014358) (1e-05,14.534551) (0.0001,10.362481) (0.001,11.607276) (0.01,12.968972) (0.1,8.3261034) (1,7.6300402) (10,8.6118643) (100,9.0769975) (1000,9.8832149) (10000,12.771773) (100000,16.385721) (1000000,17.398851) (10000000,17.519053) (1e+08,17.531298)};
+\addplot[name path=pL,draw=none,forget plot] coordinates {(1e-08,5.3120348) (1e-07,6.1601704) (1e-06,7.1168861) (1e-05,6.9937372) (0.0001,7.4502572) (0.001,6.5101164) (0.01,5.2949019) (0.1,6.1191847) (1,6.7068216) (10,7.3894957) (100,7.984428) (1000,8.6220162) (10000,10.72431) (100000,14.003839) (1000000,14.907292) (10000000,15.012786) (1e+08,15.023511)};
+\addplot[blue!12,draw=none,forget plot] fill between[of=pU and pL];
+\addplot[blue!60!black,thick,mark=*,mark size=1pt] coordinates {(1e-08,17.209521) (1e-07,15.103775) (1e-06,13.065622) (1e-05,10.764144) (0.0001,8.9063689) (0.001,9.058696) (0.01,9.1319369) (0.1,7.2226441) (1,7.1684309) (10,8.00068) (100,8.5307127) (1000,9.2526156) (10000,11.748041) (100000,15.19478) (1000000,16.153071) (10000000,16.265919) (1e+08,16.277404)};\addlegendentry{CV}
+\addplot[orange!85!black,dashed,thick] coordinates {(1e-08,4.2681343) (1e-07,4.2772237) (1e-06,4.3032573) (1e-05,4.3629497) (0.0001,4.46219) (0.001,4.5945321) (0.01,4.7928571) (0.1,5.0858038) (1,5.5267973) (10,6.4042954) (100,7.4560044) (1000,8.8478274) (10000,11.621462) (100000,15.195034) (1000000,16.173113) (10000000,16.288481) (1e+08,16.300226)};\addlegendentry{Training}
+\addplot[black!55,densely dotted,forget plot] coordinates {(1e-08,10.705703) (1e+08,10.705703)};
+
+\nextgroupplot[ymax=16,xmin=.018,xmax=1.12,xtick={.02,.1,.5,1},xticklabels={$1/50$,$1/10$,$1/2$,$1$},xlabel={kNN flexibility $1/k$},title={Fixed-$k$ diagnostic}]
+\addplot[name path=kU,draw=none,forget plot] coordinates {(0.02,12.794619) (0.020408163,12.752176) (0.020833333,12.696293) (0.021276596,12.674659) (0.02173913,12.635462) (0.022222222,12.592966) (0.022727273,12.559554) (0.023255814,12.546752) (0.023809524,12.52396) (0.024390244,12.511541) (0.025,12.480483) (0.025641026,12.435526) (0.026315789,12.417534) (0.027027027,12.408581) (0.027777778,12.358049) (0.028571429,12.34676) (0.029411765,12.292505) (0.03030303,12.240863) (0.03125,12.226992) (0.032258065,12.178036) (0.033333333,12.11953) (0.034482759,12.005081) (0.035714286,11.93441) (0.037037037,11.86578) (0.038461538,11.781787) (0.04,11.72068) (0.041666667,11.673438) (0.043478261,11.579667) (0.045454545,11.559351) (0.047619048,11.500412) (0.05,11.425698) (0.052631579,11.372502) (0.055555556,11.281835) (0.058823529,11.2377) (0.0625,11.193332) (0.066666667,11.057632) (0.071428571,11.028158) (0.076923077,10.85214) (0.083333333,10.784631) (0.090909091,10.615061) (0.1,10.472659) (0.11111111,10.335052) (0.125,10.26335) (0.14285714,10.16135) (0.16666667,9.9135652) (0.2,9.7678952) (0.25,9.8868504) (0.33333333,10.308624) (0.5,10.116191) (1,11.351485)};
+\addplot[name path=kL,draw=none,forget plot] coordinates {(0.02,10.457145) (0.020408163,10.450869) (0.020833333,10.453254) (0.021276596,10.449537) (0.02173913,10.421279) (0.022222222,10.392619) (0.022727273,10.38071) (0.023255814,10.372711) (0.023809524,10.344856) (0.024390244,10.314302) (0.025,10.271363) (0.025641026,10.246846) (0.026315789,10.200069) (0.027027027,10.180598) (0.027777778,10.173409) (0.028571429,10.167016) (0.029411765,10.129489) (0.03030303,10.082447) (0.03125,10.059538) (0.032258065,10.036667) (0.033333333,10.002171) (0.034482759,9.9288376) (0.035714286,9.9023593) (0.037037037,9.8756693) (0.038461538,9.8352439) (0.04,9.7910057) (0.041666667,9.7512102) (0.043478261,9.7342549) (0.045454545,9.6876125) (0.047619048,9.6528449) (0.05,9.6347918) (0.052631579,9.6292025) (0.055555556,9.5967689) (0.058823529,9.6240531) (0.0625,9.6697439) (0.066666667,9.6810912) (0.071428571,9.5928242) (0.076923077,9.4765043) (0.083333333,9.34372) (0.090909091,9.2928073) (0.1,9.1628135) (0.11111111,9.0117973) (0.125,8.8791271) (0.14285714,8.7156789) (0.16666667,8.7259562) (0.2,8.6584959) (0.25,8.6191031) (0.33333333,8.3569586) (0.5,7.7674351) (1,6.8807204)};
+\addplot[blue!12,draw=none,forget plot] fill between[of=kU and kL];
+\addplot[blue!60!black,thick,mark=*,mark size=1pt] coordinates {(0.02,11.625882) (0.020408163,11.601522) (0.020833333,11.574774) (0.021276596,11.562098) (0.02173913,11.52837) (0.022222222,11.492793) (0.022727273,11.470132) (0.023255814,11.459731) (0.023809524,11.434408) (0.024390244,11.412922) (0.025,11.375923) (0.025641026,11.341186) (0.026315789,11.308801) (0.027027027,11.294589) (0.027777778,11.265729) (0.028571429,11.256888) (0.029411765,11.210997) (0.03030303,11.161655) (0.03125,11.143265) (0.032258065,11.107352) (0.033333333,11.060851) (0.034482759,10.966959) (0.035714286,10.918385) (0.037037037,10.870725) (0.038461538,10.808515) (0.04,10.755843) (0.041666667,10.712324) (0.043478261,10.656961) (0.045454545,10.623482) (0.047619048,10.576628) (0.05,10.530245) (0.052631579,10.500852) (0.055555556,10.439302) (0.058823529,10.430877) (0.0625,10.431538) (0.066666667,10.369362) (0.071428571,10.310491) (0.076923077,10.164322) (0.083333333,10.064175) (0.090909091,9.9539341) (0.1,9.8177363) (0.11111111,9.6734249) (0.125,9.5712387) (0.14285714,9.4385145) (0.16666667,9.3197607) (0.2,9.2131956) (0.25,9.2529768) (0.33333333,9.3327912) (0.5,8.9418131) (1,9.1161028)};\addlegendentry{CV}
+\addplot[orange!85!black,dashed,thick] coordinates {(0.02,11.363896) (0.020408163,11.329312) (0.020833333,11.305659) (0.021276596,11.276755) (0.02173913,11.247007) (0.022222222,11.216627) (0.022727273,11.195433) (0.023255814,11.163077) (0.023809524,11.127464) (0.024390244,11.082324) (0.025,11.042082) (0.025641026,11.003794) (0.026315789,10.966292) (0.027027027,10.926533) (0.027777778,10.887622) (0.028571429,10.846557) (0.029411765,10.805065) (0.03030303,10.763965) (0.03125,10.721905) (0.032258065,10.663643) (0.033333333,10.61118) (0.034482759,10.560734) (0.035714286,10.517481) (0.037037037,10.466488) (0.038461538,10.398473) (0.04,10.336852) (0.041666667,10.276907) (0.043478261,10.204919) (0.045454545,10.143173) (0.047619048,10.086123) (0.05,10.024643) (0.052631579,9.955867) (0.055555556,9.8676603) (0.058823529,9.7958451) (0.0625,9.7206165) (0.066666667,9.6353568) (0.071428571,9.5422007) (0.076923077,9.4259441) (0.083333333,9.2745808) (0.090909091,9.0825647) (0.1,8.8629768) (0.11111111,8.6325027) (0.125,8.3889505) (0.14285714,8.1346932) (0.16666667,7.8151492) (0.2,7.5300265) (0.25,6.9681093) (0.33333333,6.5708126) (0.5,4.6249796) (1,1.1091725)};\addlegendentry{Training}
+\addplot[black!55,densely dotted,forget plot] coordinates {(0.02,10.705703) (1,10.705703)};
+
+\end{groupplot}
+\end{tikzpicture}
+\caption{Training and mean fold CV RMSE on development recipes. Blue bands are $\pm$ one sample fold SD, not confidence intervals. The dotted horizontal line is OLS mean CV RMSE. Left: weaker regularization (moving left) eventually increases validation error; very large penalties also underfit. Right: local averaging has a shallow minimum at $k=2$. Both are selection diagnostics, not test-based tuning.}
+\label{fig:flex}
+\end{figure}
+
+\FloatBarrier
+\section{Recipe proximity and sensitivity}
+\paragraph{Near-neighbor audit.}
+For every outer validation row, we find its nearest outer-training neighbor using only the seven ingredient quantities, excluding age and response. Distances are Euclidean after scaling by the seven training-fold standard deviations. No exact or $\le 0.001$-distance neighbor occurs. There are 8/810 rows (8 recipes; 1.0\%) at distance $\le0.01$, 124/810 (95 recipes; 15.3\%) at $\le0.05$, and 172/810 (143 recipes; 21.2\%) at $\le0.1$. The median minimum distance is 0.564; the minimum is 0.00657. In raw units, no validation row has a training recipe within 0.1 kg/m$^3$ in every ingredient, while 168 have one within 1 kg/m$^3$ in all seven.
+
+These counts do not establish a causal explanation for small $k$. Almost-zero recipes are rare at the strict threshold, so we cannot attribute $k=1$ or 2 mainly to duplicate leakage. Broader ingredient overlap is substantial and can support local interpolation; the seven-ingredient audit also omits age, which kNN uses when predicting. The defensible claim is generalization to different \emph{recorded recipe tuples} drawn from this setting, not to recipes far from training support or to unseen laboratories.
+
+\paragraph{Stricter grouping, development only.}
+We connect recipe IDs when every ingredient differs by at most 1 kg/m$^3$ and keep each connected component together. This outcome-blind definition merges the 342 development recipe IDs into 268 components. A new grouped five-fold development split holds whole components out, with assertions that no cross-fold recipe pair meets the tolerance. OLS, degree-three ridge $\alpha=1$, and kNN $k=2$ are fixed; this is a sensitivity check, not a new tuning search or a replacement test. Bootstrap draws now resample the 268 components (seed 5,420,101).
+
+\begin{table}[t]
+\caption{Development sensitivity with 1 kg/m$^3$ ingredient-neighborhood components kept together. Pooled OOF RMSE and paired 95\% component-bootstrap intervals; units are MPa. Model specifications are fixed, and the test set is unused. New folds change the learning task, so this is not an isolated causal estimate of rounding effects.}
+\label{tab:sensitivity}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Model & RMSE [95\% interval] & $\Delta$ vs. OLS [95\% interval]\\
+\midrule
+Training mean & $16.336\;[15.420,\,17.244]$ & $5.748\;[4.956,\,6.575]$ \\
+OLS baseline & $10.587\;[9.983,\,11.169]$ & 0 (reference) \\
+Polynomial & $7.802\;[6.836,\,8.797]$ & $-2.785\;[-3.615,\,-1.880]$ \\
+kNN & $9.943\;[8.909,\,10.930]$ & $-0.644\;[-1.503,\,0.210]$ \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+With these stricter components, polynomial regression remains below OLS throughout its paired interval. kNN's difference remains inconclusive (Table~\ref{tab:sensitivity}). This reinforces caution about treating the small-$k$ choice as broadly transferable. Because both group structure and folds change, and the primary nested procedures differ from the fixed sensitivity fits, we do not interpret their numerical gap as the causal impact of near duplicates.
+
+\FloatBarrier
+\section{Limitations and conclusion}
+The main intervals condition on one frozen model fit or a set of OOF fits. They omit retraining variability, selection across many human decisions, and dependence between different but nearby recipes. Bootstrap percentiles from 86 test mixtures can be sensitive to influential recipes, as seen for the polynomial model. Exact grouping protects repeated ages, but neither exact nor tolerance-based ingredients recover unknown batch, plant, laboratory, or material-source effects. The row-weighted metric gives more influence to mixtures measured at more ages; alternative mixture-weighted metrics would answer a different question. No claim is causal, and no external-domain performance has been measured.
+
+The original question now has a measured answer: on the single held-out-recipe test, kNN reduces RMSE relative to OLS by 2.379 MPa with a paired interval excluding zero, while polynomial's 1.121 MPa reduction is uncertain. Flexibility helps only with control: the degree-three model's validation error turns upward under sufficiently weak ridge regularization, and kNN's development minimum is shallow. The degree optimum outside 1--3 remains unknown. These findings support careful regression comparison for new recorded mixtures, with explicit uncertainty and limited extrapolation claims.
+
+\clearpage
+\section*{Acknowledgements, responsibilities, and AI use}
+Project responsibilities follow the proposal: Yujun---data and split specification; Kuanrong---linear and polynomial comparisons; Yuanrui---kNN, uncertainty, and figures. All members are responsible for interpretation and the submitted manuscript.
+
+We used OpenAI Codex for code generation, experiment execution and debugging, literature lookup, numerical checks, figures, and manuscript drafting. The authors retain responsibility for reviewing the analysis, references, and claims.
+
+\paragraph{Code availability.} Code and artifacts are packaged in \texttt{analysis\_complete\_materials.zip}. A shareable repository/notebook URL remains to be added before final submission.
+
+\begin{thebibliography}{4}
+\bibitem{uci} I. Yeh. \emph{Concrete Compressive Strength} [Dataset]. UCI Machine Learning Repository, 1998. \url{https://doi.org/10.24432/C5PK67}.
+\bibitem{roberts} D. R. Roberts et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. \emph{Ecography}, 40:913--929, 2017. \url{https://doi.org/10.1111/ecog.02881}.
+\bibitem{bengio} Y. Bengio and Y. Grandvalet. No unbiased estimator of the variance of K-fold cross-validation. \emph{Journal of Machine Learning Research}, 5:1089--1105, 2004. \url{https://jmlr.org/papers/v5/grandvalet04a.html}.
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: Machine learning in Python. \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011. \url{https://jmlr.org/papers/v12/pedregosa11a.html}.
+\end{thebibliography}
+\end{document}

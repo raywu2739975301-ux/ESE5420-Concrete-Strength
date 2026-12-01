@@ -1,0 +1,4 @@
+model,largest_error_mixture,sse_fraction
+OLS,220,0.07107882050060432
+Polynomial,424,0.41141265098289903
+kNN,379,0.12408412078449124

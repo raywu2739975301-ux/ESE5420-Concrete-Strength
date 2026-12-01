@@ -1,0 +1,8 @@
+{
+  "completed_at_utc": "2026-12-01T03:11:40.125153+00:00",
+  "protocol_sha256": "c2000e1bf65cb0feab2b0de76940ab701c4ed7ae1e89d29cd53568d0dca3e1e5",
+  "test_predictions_sha256": "68f12010d8c6dc9826671fcdca6893bc03084f124277c8e01f02a75c8492231f",
+  "n_test_rows": 195,
+  "n_test_mixtures": 86,
+  "model_settings_changed_after_test": false
+}

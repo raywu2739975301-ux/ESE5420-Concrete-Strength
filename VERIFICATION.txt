@@ -1,0 +1,11 @@
+Standalone LaTeX exported successfully using Tectonic 0.17.0.
+Six US Letter pages: five main-text pages, one acknowledgement/reference page.
+Every final PDF page rendered and visually inspected.
+No missing references, text overflow, unresolved TeX placeholders, or overfull boxes.
+Frozen protocol predates the test-start record and the test-completion record.
+Primary code/data/prediction hashes and saved test predictions verified.
+Paired bootstrap percentile endpoints checked against shared saved draws.
+Three literal row-replication resamples independently verify whole-mixture multiplicities for both splits.
+All development/test IDs agree with the baseline split; no cross-fold exact recipes.
+Near-neighbor lookups exclude validation recipes; sensitivity components do not cross their validation folds.
+Online code URL remains pending and is explicitly identified in the paper, not fabricated.
