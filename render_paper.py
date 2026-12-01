@@ -74,7 +74,15 @@ for name in ['OLS','Polynomial','kNN']:
     temp=pred.assign(squared_error=(pred.actual_mpa-pred[name])**2)
     grp=temp.groupby('mixture_id').squared_error.sum().sort_values(ascending=False)
     concentration.append({'model':name,'largest_error_mixture':int(grp.index[0]),'sse_fraction':float(grp.iloc[0]/grp.sum())})
-pd.DataFrame(concentration).to_csv(RES/'test_error_concentration.csv',index=False)
+concentration_frame = pd.DataFrame(concentration)
+concentration_path = RES/'test_error_concentration.csv'
+if concentration_path.exists():
+    existing = pd.read_csv(concentration_path)
+    assert existing['model'].tolist() == concentration_frame['model'].tolist()
+    assert np.array_equal(existing['largest_error_mixture'], concentration_frame['largest_error_mixture'])
+    assert np.allclose(existing['sse_fraction'], concentration_frame['sse_fraction'])
+else:
+    concentration_frame.to_csv(concentration_path, index=False)
 fig,axes=plt.subplots(1,3,figsize=(10,3.2))
 for a,name in zip(axes,['OLS','Polynomial','kNN']):
     a.scatter(pred.actual_mpa,pred[name],s=13,alpha=.6,color='#126b85');a.plot([0,100],[0,100],'--',color='gray');a.set_xlim(0,100);a.set_ylim(0,100);a.set_xlabel('Observed strength (MPa)');a.set_title(name)
@@ -89,6 +97,7 @@ body=r'''
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,booktabs,url}
+\usepackage{courier}
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \usepackage{pgfplots}
@@ -98,7 +107,7 @@ body=r'''
 \renewcommand{\@noticestring}{ESE 5420 course project. Analysis Complete checkpoint, November 30, 2026.}
 \makeatother
 \title{Concrete Strength for Unseen Mixtures:\\Linear, Polynomial, and kNN Regression}
-\author{Yujun \quad Kuanrong \quad Yuanrui\\Group LLW \quad ESE 5420}
+\author{Yujun Liu \quad Kuanrong Li \quad Yuanrui Wu\\Group LLW \quad ESE 5420}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -235,7 +244,7 @@ The original question now has a measured answer: on the single held-out-recipe t
 
 \clearpage
 \section*{Acknowledgements, responsibilities, and AI use}
-Project responsibilities follow the proposal: Yujun---data and split specification; Kuanrong---linear and polynomial comparisons; Yuanrui---kNN, uncertainty, and figures. All members are responsible for interpretation and the submitted manuscript.
+Project responsibilities follow the proposal: Yujun Liu---data and split specification; Kuanrong Li---linear and polynomial comparisons; Yuanrui Wu---kNN, uncertainty, and figures. All members are responsible for interpretation and the submitted manuscript.
 
 We used OpenAI Codex for code generation, experiment execution and debugging, literature lookup, numerical checks, figures, and manuscript drafting. The authors retain responsibility for reviewing the analysis, references, and claims.
 
@@ -252,5 +261,5 @@ We used OpenAI Codex for code generation, experiment execution and debugging, li
 for key,val in [('MAINROWS',main_rows),('FOREST',forest),('PENPLOT',pen_plot),('KNNPLOT',knn_plot),('SENSROWS',sens_rows),('CODETEXT',code_text)]:body=body.replace('@@'+key+'@@',val)
 style=(MAT/'neurips_2026.sty').read_text()
 tex='% Standalone source; official NeurIPS 2026 style embedded below.\n\\begin{filecontents*}[overwrite]{neurips_2026.sty}\n'+style+'\n\\end{filecontents*}\n'+body
-(OUT/'draft.tex').write_text(tex,encoding='utf-8');(MAT/'draft.tex').write_text(tex,encoding='utf-8')
+(OUT/'draft.tex').write_text(tex,encoding='utf-8')
 print('Updated standalone paper source and figures from frozen predictions.')

@@ -1,11 +1,27 @@
-Standalone LaTeX exported successfully using Tectonic 0.17.0.
-Six US Letter pages: five main-text pages, one acknowledgement/reference page.
+Revised package verification
+
+The revised paper is rendered from the original saved results, not a new experiment.
+Original data, numerical result files, predictions, bootstrap draws, historical scripts,
+analyze.py, protocol.json and test-evaluation records retain their original hashes.
+PRESERVED_ARTIFACTS_SHA256.json records these original bytes.
+
+verify.py handles archived Windows path keys on Windows, macOS and Linux.
+It checks frozen-input hashes, freeze chronology, mixture separation, saved RMSE,
+all 5000 bootstrap draws and percentile endpoints for development/test/sensitivity,
+and literal whole-mixture replication for representative development/test draws.
+analyze_portable.py test requires a completed archive and reuses saved predictions.
+No test model settings, split assignments, bootstrap seeds or statistics were changed.
+
+The public code repository was checked for anonymous access and existing code/data.
+Full author names and the complete code link are included in the paper.
+The AI disclosure consistently names code generation, experiment execution/debugging,
+literature lookup, numerical checks, figures and manuscript drafting.
+
+Submission: one NeurIPS-style draft.pdf for the November 30 Analysis Complete task.
+See REVISION_NOTES.md for details and the distinction between local and remote files.
+
+Final export checks: PDF compiled with pdfLaTeX and cross-references resolved.
+Six pages: five main-text pages plus acknowledgement/reference page.
 Every final PDF page rendered and visually inspected.
-No missing references, text overflow, unresolved TeX placeholders, or overfull boxes.
-Frozen protocol predates the test-start record and the test-completion record.
-Primary code/data/prediction hashes and saved test predictions verified.
-Paired bootstrap percentile endpoints checked against shared saved draws.
-Three literal row-replication resamples independently verify whole-mixture multiplicities for both splits.
-All development/test IDs agree with the baseline split; no cross-fold exact recipes.
-Near-neighbor lookups exclude validation recipes; sensitivity components do not cross their validation folds.
-Online code URL remains pending and is explicitly identified in the paper, not fabricated.
+Repository HTTPS link verified as an active PDF URI annotation.
+No overfull boxes, unresolved citations/references or missing unit glyphs.

@@ -1,8 +1,20 @@
 # LLW — Concrete Strength for Unseen Mixtures
 
-Analysis Complete checkpoint, November 30, 2026. Members: Yujun, Kuanrong, Yuanrui.
+Analysis Complete checkpoint, November 30, 2026. Members: Yujun Liu, Kuanrong Li, Yuanrui Wu.
 
-`draft.pdf` is the updated course paper. It has five pages of main text plus one page of acknowledgements/references and uses the official NeurIPS 2026 final style. The code URL is still pending; enter the real URL in `paper_metadata.json` and regenerate the source using `python render_paper.py`. No video link is needed for the November 30 checkpoint. The December 4 rehearsal and December 11 final require a video link on the first page.
+`draft.pdf` is the revised Analysis Complete submission in NeurIPS style. It has five main-text pages plus one acknowledgement/reference page. The November 30 Canvas assignment accepts one PDF per group; Kuanrong Li uploads it because Li comes first alphabetically among Li, Liu and Wu. The writing may still be rough, but final experiments, paired error bars, main figures/tables and limitations must be present. This ZIP is the supporting reproducibility package, not a separate required upload for that checkpoint.
+
+Code repository: https://github.com/raywu2739975301-ux/ESE5420-Concrete-Strength . Anonymous read access and the presence of source/data/results were checked. The supplied URL is included in `paper_metadata.json` and as a clickable link in the paper. The group can upload this revised package to update the existing repository; no remote changes were made during this revision.
+
+Quick checks on Windows, macOS or Linux:
+
+```text
+python -m pip install -r requirements.txt
+python verify.py
+python analyze_portable.py test
+```
+
+These commands validate saved results without fitting models. `analyze.py` remains the original frozen script, byte-for-byte. Its archived Windows path keys are handled by the new portable entry point. Do not edit its protocol, timestamps or saved predictions. See `REVISION_NOTES.md` for the changes.
 
 ## Main conclusions
 
@@ -41,7 +53,7 @@ python analyze.py test
 2. `freeze` writes an exclusive `protocol.json`, including the fixed model settings, input/code hashes, metric, bootstrap definitions, and seeds. It preserves an existing freeze record.
 3. `test` validates the frozen hashes, fits the fixed models on development, creates a started-pass record, then makes the original single test prediction pass and saves its output. Subsequent invocations reuse that saved file without a new fit or test prediction. A previously started but incomplete pass cannot silently restart.
 
-The delivered package already contains the freeze and completion records. Do not remove those records or overwrite the frozen artifacts. You can inspect them and run `python verify.py`; `python analyze.py test` only validates/reuses the delivered predictions. The immutable historical records document the original evaluation; a future independent reproduction is distinct from tuning on the held-out set.
+The delivered package already contains the freeze and completion records. Do not remove those records or overwrite the frozen artifacts. You can inspect them and run `python verify.py`; `python analyze_portable.py test` validates/reuses the delivered predictions on Windows, macOS and Linux. The original `python analyze.py test` command uses Windows-formatted archived hash paths and is retained only as the frozen historical entry point. The immutable historical records document the original evaluation; a future independent reproduction is distinct from tuning on the held-out set.
 
 ## Paired uncertainty
 
@@ -62,8 +74,11 @@ The degree-three alpha diagnostic uses 17 logarithmic penalties from 10^-8 to 10
 ## Files
 
 - `analyze.py`: development analysis, exclusive protocol freeze, and the original one-time test workflow.
-- `verify.py`: independent checks of saved predictions, bootstrap percentile endpoints, literal whole-group replication, split consistency, and freeze chronology. It does not refit test models.
-- `render_paper.py`: creates standalone LaTeX and figures from saved frozen predictions only. Update `paper_metadata.json` with the real code URL first; rendering does not rerun experiments.
+- `verify.py`: portable checks of all original preserved hashes, predictions, all 5,000 saved resamples per experiment, percentile endpoints, literal whole-group replication, split consistency and freeze chronology. It does not refit models.
+- `analyze_portable.py`: validates/reuses only the completed saved test pass with compatible path handling; it cannot create a new evaluation.
+- `PRESERVED_ARTIFACTS_SHA256.json`: original hashes of data, numerical results, frozen analysis code and protocol records.
+- `REVISION_NOTES.md`: changes and submission guidance.
+- `render_paper.py`: creates standalone LaTeX and figures from saved frozen predictions only. The real repository URL is already in `paper_metadata.json`; rendering does not rerun experiments.
 - `draft.tex`: standalone source with the official NeurIPS style embedded unchanged. Compile twice with a modern LaTeX distribution, or upload it to Overleaf. Figures are inline vector plots.
 - `protocol.json`, `test_evaluation_started.json`, `test_evaluation_completed.json`: original protocol and evaluation audit trail.
 - `data/`: original workbook, split manifest, original OOF caches, and earlier tuning-curve inputs.
@@ -74,4 +89,4 @@ The degree-three alpha diagnostic uses 17 logarithmic penalties from 10^-8 to 10
 
 The paper includes an AI use statement identifying OpenAI Codex's roles in code generation, execution, checks, literature lookup, figures, and drafting. It does not claim that human authors personally executed or reviewed work when that has not been confirmed. Project responsibility assignments follow the original proposal and should be confirmed by the group before final submission. Literature claims cite the public UCI source, Roberts et al. (2017), Bengio and Grandvalet (2004), and Pedregosa et al. (2011).
 
-The online code URL and the eventual video URL require an actual group-controlled sharing destination; neither is fabricated. The December final's video must be at most five minutes and every member must speak.
+The code URL points to the supplied public group repository. The December 4 Paper and Video Draft is a separate checkpoint. Its detailed video and final-paper requirements should be checked against their Canvas pages.
